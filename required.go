@@ -32,43 +32,22 @@ type RequiredRule struct {
 }
 
 // Validate checks if the given value is valid or not.
-func (r RequiredRule) Validate(value interface{}) error {
-	if r.condition {
-		value, isNil := Indirect(value)
-		if r.skipNil && !isNil && IsEmpty(value) || !r.skipNil && (isNil || IsEmpty(value)) {
-			if r.err != nil {
-				return r.err
-			}
-			if r.skipNil {
-				return ErrNilOrNotEmpty
-			}
-			return ErrRequired
-		}
-	}
-	return nil
-}
+func (r RequiredRule) Validate(value interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // When sets the condition that determines if the validation should be performed.
 func (r RequiredRule) When(condition bool) RequiredRule {
-	r.condition = condition
-	return r
+	_ = "STUB: not implemented"
+	return *new(RequiredRule)
 }
 
 // Error sets the error message for the rule.
 func (r RequiredRule) Error(message string) RequiredRule {
-	if r.err == nil {
-		if r.skipNil {
-			r.err = ErrNilOrNotEmpty
-		} else {
-			r.err = ErrRequired
-		}
-	}
-	r.err = r.err.SetMessage(message)
-	return r
+	_ = "STUB: not implemented"
+	return *new(RequiredRule)
 }
 
 // ErrorObject sets the error struct for the rule.
 func (r RequiredRule) ErrorObject(err Error) RequiredRule {
-	r.err = err
-	return r
+	_ = "STUB: not implemented"
+	return *new(RequiredRule)
 }

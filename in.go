@@ -4,10 +4,6 @@
 
 package validation
 
-import (
-	"reflect"
-)
-
 // ErrInInvalid is the error that returns in case of an invalid value for "in" rule.
 var ErrInInvalid = NewError("validation_in_invalid", "must be a valid value")
 
@@ -15,12 +11,7 @@ var ErrInInvalid = NewError("validation_in_invalid", "must be a valid value")
 // reflect.DeepEqual() will be used to determine if two values are equal.
 // For more details please refer to https://golang.org/pkg/reflect/#DeepEqual
 // An empty value is considered valid. Use the Required rule to make sure a value is not empty.
-func In(values ...interface{}) InRule {
-	return InRule{
-		elements: values,
-		err:      ErrInInvalid,
-	}
-}
+func In(values ...interface{}) InRule { _ = "STUB: not implemented"; return *new(InRule) }
 
 // InRule is a validation rule that validates if a value can be found in the given list of values.
 type InRule struct {
@@ -29,29 +20,10 @@ type InRule struct {
 }
 
 // Validate checks if the given value is valid or not.
-func (r InRule) Validate(value interface{}) error {
-	value, isNil := Indirect(value)
-	if isNil || IsEmpty(value) {
-		return nil
-	}
-
-	for _, e := range r.elements {
-		if reflect.DeepEqual(e, value) {
-			return nil
-		}
-	}
-
-	return r.err
-}
+func (r InRule) Validate(value interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // Error sets the error message for the rule.
-func (r InRule) Error(message string) InRule {
-	r.err = r.err.SetMessage(message)
-	return r
-}
+func (r InRule) Error(message string) InRule { _ = "STUB: not implemented"; return *new(InRule) }
 
 // ErrorObject sets the error struct for the rule.
-func (r InRule) ErrorObject(err Error) InRule {
-	r.err = err
-	return r
-}
+func (r InRule) ErrorObject(err Error) InRule { _ = "STUB: not implemented"; return *new(InRule) }

@@ -7,7 +7,6 @@ package is
 
 import (
 	"regexp"
-	"unicode"
 
 	"github.com/asaskevich/govalidator"
 	validation "github.com/go-ozzo/ozzo-validation/v4"
@@ -249,35 +248,14 @@ var (
 	reDomain = regexp.MustCompile(`^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-zA-Z]{1,63}| xn--[a-z0-9]{1,59})$`)
 )
 
-func isISBN(value string) bool {
-	return govalidator.IsISBN(value, 10) || govalidator.IsISBN(value, 13)
-}
+func isISBN(value string) bool { _ = "STUB: not implemented"; return false }
 
-func isDigit(value string) bool {
-	return reDigit.MatchString(value)
-}
+func isDigit(value string) bool { _ = "STUB: not implemented"; return false }
 
-func isE164Number(value string) bool {
-	return reE164.MatchString(value)
-}
+func isE164Number(value string) bool { _ = "STUB: not implemented"; return false }
 
-func isSubdomain(value string) bool {
-	return reSubdomain.MatchString(value)
-}
+func isSubdomain(value string) bool { _ = "STUB: not implemented"; return false }
 
-func isDomain(value string) bool {
-	if len(value) > 255 {
-		return false
-	}
+func isDomain(value string) bool { _ = "STUB: not implemented"; return false }
 
-	return reDomain.MatchString(value)
-}
-
-func isUTFNumeric(value string) bool {
-	for _, c := range value {
-		if unicode.IsNumber(c) == false {
-			return false
-		}
-	}
-	return true
-}
+func isUTFNumeric(value string) bool { _ = "STUB: not implemented"; return false }

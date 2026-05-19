@@ -17,28 +17,16 @@ type notNilRule struct {
 }
 
 // Validate checks if the given value is valid or not.
-func (r notNilRule) Validate(value interface{}) error {
-	_, isNil := Indirect(value)
-	if isNil {
-		if r.err != nil {
-			return r.err
-		}
-		return ErrNotNilRequired
-	}
-	return nil
-}
+func (r notNilRule) Validate(value interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // Error sets the error message for the rule.
 func (r notNilRule) Error(message string) notNilRule {
-	if r.err == nil {
-		r.err = ErrNotNilRequired
-	}
-	r.err = r.err.SetMessage(message)
-	return r
+	_ = "STUB: not implemented"
+	return *new(notNilRule)
 }
 
 // ErrorObject sets the error struct for the rule.
 func (r notNilRule) ErrorObject(err Error) notNilRule {
-	r.err = err
-	return r
+	_ = "STUB: not implemented"
+	return *new(notNilRule)
 }

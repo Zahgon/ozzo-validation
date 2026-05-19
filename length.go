@@ -4,10 +4,6 @@
 
 package validation
 
-import (
-	"unicode/utf8"
-)
-
 var (
 	// ErrLengthTooLong is the error that returns in case of too long length.
 	ErrLengthTooLong = NewError("validation_length_too_long", "the length must be no more than {{.max}}")
@@ -25,21 +21,14 @@ var (
 // If max is 0, it means there is no upper bound for the length.
 // This rule should only be used for validating strings, slices, maps, and arrays.
 // An empty value is considered valid. Use the Required rule to make sure a value is not empty.
-func Length(min, max int) LengthRule {
-	return LengthRule{min: min, max: max, err: buildLengthRuleError(min, max)}
-}
+func Length(min, max int) LengthRule { _ = "STUB: not implemented"; return *new(LengthRule) }
 
 // RuneLength returns a validation rule that checks if a string's rune length is within the specified range.
 // If max is 0, it means there is no upper bound for the length.
 // This rule should only be used for validating strings, slices, maps, and arrays.
 // An empty value is considered valid. Use the Required rule to make sure a value is not empty.
 // If the value being validated is not a string, the rule works the same as Length.
-func RuneLength(min, max int) LengthRule {
-	r := Length(min, max)
-	r.rune = true
-
-	return r
-}
+func RuneLength(min, max int) LengthRule { _ = "STUB: not implemented"; return *new(LengthRule) }
 
 // LengthRule is a validation rule that checks if a value's length is within the specified range.
 type LengthRule struct {
@@ -50,55 +39,18 @@ type LengthRule struct {
 }
 
 // Validate checks if the given value is valid or not.
-func (r LengthRule) Validate(value interface{}) error {
-	value, isNil := Indirect(value)
-	if isNil || IsEmpty(value) {
-		return nil
-	}
-
-	var (
-		l   int
-		err error
-	)
-	if s, ok := value.(string); ok && r.rune {
-		l = utf8.RuneCountInString(s)
-	} else if l, err = LengthOfValue(value); err != nil {
-		return err
-	}
-
-	if r.min > 0 && l < r.min || r.max > 0 && l > r.max || r.min == 0 && r.max == 0 && l > 0 {
-		return r.err
-	}
-
-	return nil
-}
+func (r LengthRule) Validate(value interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // Error sets the error message for the rule.
 func (r LengthRule) Error(message string) LengthRule {
-	r.err = r.err.SetMessage(message)
-	return r
+	_ = "STUB: not implemented"
+	return *new(LengthRule)
 }
 
 // ErrorObject sets the error struct for the rule.
 func (r LengthRule) ErrorObject(err Error) LengthRule {
-	r.err = err
-	return r
+	_ = "STUB: not implemented"
+	return *new(LengthRule)
 }
 
-func buildLengthRuleError(min, max int) (err Error) {
-	if min == 0 && max > 0 {
-		err = ErrLengthTooLong
-	} else if min > 0 && max == 0 {
-		err = ErrLengthTooShort
-	} else if min > 0 && max > 0 {
-		if min == max {
-			err = ErrLengthInvalid
-		} else {
-			err = ErrLengthOutOfRange
-		}
-	} else {
-		err = ErrLengthEmptyRequired
-	}
-
-	return err.SetParams(map[string]interface{}{"min": min, "max": max})
-}
+func buildLengthRuleError(min, max int) (err Error) { _ = "STUB: not implemented"; return *new(Error) }

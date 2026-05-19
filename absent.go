@@ -25,43 +25,22 @@ type absentRule struct {
 }
 
 // Validate checks if the given value is valid or not.
-func (r absentRule) Validate(value interface{}) error {
-	if r.condition {
-		value, isNil := Indirect(value)
-		if !r.skipNil && !isNil || r.skipNil && !isNil && !IsEmpty(value) {
-			if r.err != nil {
-				return r.err
-			}
-			if r.skipNil {
-				return ErrEmpty
-			}
-			return ErrNil
-		}
-	}
-	return nil
-}
+func (r absentRule) Validate(value interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // When sets the condition that determines if the validation should be performed.
 func (r absentRule) When(condition bool) absentRule {
-	r.condition = condition
-	return r
+	_ = "STUB: not implemented"
+	return *new(absentRule)
 }
 
 // Error sets the error message for the rule.
 func (r absentRule) Error(message string) absentRule {
-	if r.err == nil {
-		if r.skipNil {
-			r.err = ErrEmpty
-		} else {
-			r.err = ErrNil
-		}
-	}
-	r.err = r.err.SetMessage(message)
-	return r
+	_ = "STUB: not implemented"
+	return *new(absentRule)
 }
 
 // ErrorObject sets the error struct for the rule.
 func (r absentRule) ErrorObject(err Error) absentRule {
-	r.err = err
-	return r
+	_ = "STUB: not implemented"
+	return *new(absentRule)
 }

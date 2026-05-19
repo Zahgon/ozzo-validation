@@ -4,15 +4,6 @@
 
 package validation
 
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"sort"
-	"strings"
-	"text/template"
-)
-
 type (
 	// Error interface represents an validation error
 	Error interface {
@@ -49,132 +40,79 @@ type (
 
 // NewInternalError wraps a given error into an InternalError.
 func NewInternalError(err error) InternalError {
-	return internalError{error: err}
+	_ = "STUB: not implemented"
+	return *new(InternalError)
 }
 
 // InternalError returns the actual error that it wraps around.
 func (e internalError) InternalError() error {
-	return e.error
+	_ = "STUB: not implemented"
+
+	// SetCode set the error's translation code.
+	return nil
 }
 
-// SetCode set the error's translation code.
 func (e ErrorObject) SetCode(code string) Error {
-	e.code = code
-	return e
+	_ = "STUB: not implemented"
+	return *
+
+	// Code get the error's translation code.
+	new(Error)
 }
 
-// Code get the error's translation code.
 func (e ErrorObject) Code() string {
-	return e.code
+	_ = "STUB: not implemented"
+
+	// SetParams set the error's params.
+	return ""
 }
 
-// SetParams set the error's params.
 func (e ErrorObject) SetParams(params map[string]interface{}) Error {
-	e.params = params
-	return e
+	_ = "STUB: not implemented"
+	return *new(Error)
 }
 
 // AddParam add parameter to the error's parameters.
 func (e ErrorObject) AddParam(name string, value interface{}) Error {
-	if e.params == nil {
-		e.params = make(map[string]interface{})
-	}
-
-	e.params[name] = value
-	return e
+	_ = "STUB: not implemented"
+	return *new(Error)
 }
 
 // Params returns the error's params.
 func (e ErrorObject) Params() map[string]interface{} {
-	return e.params
+	_ = "STUB: not implemented"
+
+	// SetMessage set the error's message.
+	return nil
 }
 
-// SetMessage set the error's message.
 func (e ErrorObject) SetMessage(message string) Error {
-	e.message = message
-	return e
+	_ = "STUB: not implemented"
+	return *new(Error)
 }
 
 // Message return the error's message.
 func (e ErrorObject) Message() string {
-	return e.message
+	_ = "STUB: not implemented"
+
+	// Error returns the error message.
+	return ""
 }
 
-// Error returns the error message.
-func (e ErrorObject) Error() string {
-	if len(e.params) == 0 {
-		return e.message
-	}
-
-	res := bytes.Buffer{}
-	_ = template.Must(template.New("err").Parse(e.message)).Execute(&res, e.params)
-
-	return res.String()
-}
+func (e ErrorObject) Error() string { _ = "STUB: not implemented"; return "" }
 
 // Error returns the error string of Errors.
-func (es Errors) Error() string {
-	if len(es) == 0 {
-		return ""
-	}
-
-	keys := make([]string, len(es))
-	i := 0
-	for key := range es {
-		keys[i] = key
-		i++
-	}
-	sort.Strings(keys)
-
-	var s strings.Builder
-	for i, key := range keys {
-		if i > 0 {
-			s.WriteString("; ")
-		}
-		if errs, ok := es[key].(Errors); ok {
-			_, _ = fmt.Fprintf(&s, "%v: (%v)", key, errs)
-		} else {
-			_, _ = fmt.Fprintf(&s, "%v: %v", key, es[key].Error())
-		}
-	}
-	s.WriteString(".")
-	return s.String()
-}
+func (es Errors) Error() string { _ = "STUB: not implemented"; return "" }
 
 // MarshalJSON converts the Errors into a valid JSON.
-func (es Errors) MarshalJSON() ([]byte, error) {
-	errs := map[string]interface{}{}
-	for key, err := range es {
-		if ms, ok := err.(json.Marshaler); ok {
-			errs[key] = ms
-		} else {
-			errs[key] = err.Error()
-		}
-	}
-	return json.Marshal(errs)
-}
+func (es Errors) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Filter removes all nils from Errors and returns back the updated Errors as an error.
 // If the length of Errors becomes 0, it will return nil.
-func (es Errors) Filter() error {
-	for key, value := range es {
-		if value == nil {
-			delete(es, key)
-		}
-	}
-	if len(es) == 0 {
-		return nil
-	}
-	return es
-}
+func (es Errors) Filter() error { _ = "STUB: not implemented"; return nil }
 
 // NewError create new validation error.
-func NewError(code, message string) Error {
-	return ErrorObject{
-		code:    code,
-		message: message,
-	}
-}
+func NewError(code, message string) Error { _ = "STUB: not implemented"; return *new(Error) }
 
 // Assert that our ErrorObject implements the Error interface.
 var _ Error = ErrorObject{}
